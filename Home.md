@@ -3,6 +3,6 @@
 
 [[Настройка программы (версия с графическим интерфейсом)|fb2mobi_gui_settings]]
 
-[[Настройка fb2mobi.conf|fb2mobi_conf]]
+[[Настройка fb2mobi.config|fb2mobi_conf]]
 
 [[Описание опций командной строки|fb2mobi_cli]]
