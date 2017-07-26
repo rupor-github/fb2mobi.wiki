@@ -245,8 +245,74 @@ mkdir .fb2mobi
 
 #### vignettes
 **Назначение:** Настройка виньеток<br>
+[Виньетка](https://ru.wikipedia.org/wiki/%D0%92%D0%B8%D0%BD%D1%8C%D0%B5%D1%82%D0%BA%D0%B0) - небольшой рисунок или орнамент в начале или в конце текста книги или главы.
+Программа предоставляет базовые возможности вставки рисунков в виде виньеток. Поддерживается вставка виньетки перед названием главы, после названия главы и в конце текста главы. Примеры рисунков виньеток включены в состав дистрибутива. Их можно найти в подпапке `profiles/vignettes`. Если хотите использовать собственные рисунки в качестве виньеток, поместите файлы рисунков в формате png или jpeg в указанную подпапку.
 
+Виньетки можно настроить как в целом для книги, так и для определенного уровня вложенности раздела книги в формате fb2. Либо определить виньетки для любого уровня вложенности и для определенных уровней их переопределить. Для понимания уровней вложенности разделов книги в формате fb2 рекомендую ознакомиться с данным [форматом](https://ru.wikipedia.org/wiki/FictionBook). Базовое понимание вложенности разделов см. в описании настройки `tocType`.
+В общем случае, описание виньеток для разделов определенного уровня вложенности описывается так:
+```xml
+<vignette level="уровень_вложенности">
+    <beforeTitle>profiles/vignettes/title_before.png</beforeTitle>
+    <afterTitle>profiles/vignettes/title_after.png</afterTitle>
+    <chapterEnd>profiles/vignettes/chapter_end.png</chapterEnd>
+</vignette>
+```
+Тег `beforeTitle` содержит ссылку на виньетку, располагаемую перед заголовком главы. Тег `afterTitle` содержит ссылку на виньетку, располагаемую после заголовка главы. Тег `chapterEnd` содержит ссылку на виньетку, располагаемую после текста главы. Для отключения отображения какой-либо виньетки укажите в качестве значения тега `None`.
+```xml
+<beforeTitle>None</beforeTitle>
+```
+Поддерживаются уровни вложенности от 0 до 6. Как правило, уровень 0 это заголовок самой книги. Уровни вложенности в параметре `level` указываются с префиксом `h` - h0, h1...h6. Также существует специальное значение уровня вложенности `default`, которое указывает на настройку виньеток любого уровня вложенности, если в явном виде для какого-либо уровня не определены другие настройки виньеток.
+Пример настройки виньеток приведен ниже. В данном примере определены виньетки по умолчанию, для уровня вложенности 0 виньетки отключены и переопределены для 1-го и 3-го уровня вложенности. 
+```xml
+<vignettes>
+   <vignette level="default">
+       <beforeTitle>profiles/vignettes/title_before.png</beforeTitle>
+       <afterTitle>profiles/vignettes/title_after.png</afterTitle>
+       <chapterEnd>profiles/vignettes/chapter_end.png</chapterEnd>
+   </vignette>
+   <vignette level="h0">
+       <beforeTitle>None</beforeTitle>
+       <afterTitle>None</afterTitle>
+       <chapterEnd>None</chapterEnd>
+   </vignette>
+   <vignette level="h1">
+       <beforeTitle>profiles/vignettes/title_before1.png</beforeTitle>
+       <afterTitle>profiles/vignettes/title_after1.png</afterTitle>
+       <chapterEnd>profiles/vignettes/chapter_end1.png</chapterEnd>
+  </vignette>
+  <vignette level="h3">
+      <beforeTitle>profiles/vignettes/title_before2.png</beforeTitle>
+      <afterTitle>profiles/vignettes/title_after2.png</afterTitle>
+      <chapterEnd>None</chapterEnd>
+   </vignette>
+</vignettes>
+```
 
 ### Настройки отправка книг на Kindle по электронной почте
+Данные настройки работают только для конвертера командой строки. В версии с графическим интерфейсом эти настройки игнорируются (и при необходимости, принудительно отключаются) - в этой версии содержатся свои настройки.  
+#### send
+**Назначение:** Включить или выключить отправку при конвертации<br>
+**Возможные значения:** True - включено, False - выключено<br>
+
+#### deleteSendedBook
+**Назначение:** Удалять отправленные файлы в формате mobi<br>
+**Возможные значения:** True - включено, False - выключено<br>
+
+#### smtpServer
+**Назначение:** Имя smtp-сервера<br>
+#### smtpPort
+**Назначение:** Номер порта smtp<br>
+#### smtpLogin
+**Назначение:** Логин на smtp-сервер<br>
+#### smtpPassword
+**Назначение:** Пароль на smtp-сервер<br>
+#### fromUserEmail
+**Назначение:** Адрес e-mail, с которого отправляются книги<br>
+Адрес должен быть прописан в настройках учетной записи Amazon. Зайдите на сайт kindle.com. Перейдите по ссылке `Manage Your Content and Devices`, в разделе `Settings` добавьте этот адрес e-mail в список `Approved Personal Document E-mail List`.
+
+#### toKindleEmail
+**Назначение:** Адрес e-mail устройства Kindle<br>
+При регистрации устройства Kindle Amazon автоматически присваивает каждому устройству адрес электронной почты. Узнать его можно в настройках вашей учетной записи Amazon, в разделе `Settings->Send-to-Kindle E-Mail Settings`.
+
 
 
