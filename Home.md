@@ -5,6 +5,6 @@
 
 [[Настройка fb2mobi.config|fb2mobi_conf]]
 
-[[Настройка стилей css|fb2mobi_css]]
+[[Настройка стилей и шрифтов|fb2mobi_css]]
 
 [[Описание опций командной строки|fb2mobi_cli]]
