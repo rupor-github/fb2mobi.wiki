@@ -14,10 +14,60 @@
 
 ## Настройка стилей отдельных элементов
 ### Заголовки и подзаголовки
+Для управления стилями заголовков предназначены следующие стили:
+.h0-.h6
+p.title
+.titleblock
+.titleblock_nobreak
+
+Подзаголовки
+.subtitle
+p.subtitle
+
 ### Аннотации
+.annotation
+
 ### Основной текст
 ### Стихи
+.poem
+.poem p
+.stanza
+
 ### Цитаты
+.cite
+### Эпиграфы
+.epigraph
+.text-author
+
 ### Сноски
+.anchor
+.linkanchor
+.inlineanchor
+.blockanchor
+
+.inlinenote
+.inlinenote::before
+.inlinenote::after
+.blocknote
+.floatnote
+.notenum
+
 ### Буквица
-### Шрифты
+span.dropcaps
+p.dropcaps
+
+### Виньетки
+.vignette_title_before
+.vignette_title_after
+.vignette_chapter_end
+
+### Прочее
+@page
+.indent0-.indent6
+.emphasis
+.emptyline
+.strong
+.strike
+
+## Настройка шрифтов
+.titleblock, .text-author, p, p.title, .cite, .poem, .table th, .table td, .annotation, body
