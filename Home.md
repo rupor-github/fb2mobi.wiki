@@ -1,5 +1,8 @@
 ### fb2mobi 
-#### Конвертер файлов fb2, fb2.zip в форматы mobi, azw3, epub для Microsoft Windows, Mac OS X, Linux
+#### Конвертер файлов fb2, fb2.zip, epub* в форматы mobi, azw3, epub для Microsoft Windows, Mac OS X, Linux
+
+> Работа конвертера с форматом epub имеет ограничения: 
+* В графи
 
 * [[Установка программы]]
 * [[Настройка программы (версия с графическим интерфейсом)]]
