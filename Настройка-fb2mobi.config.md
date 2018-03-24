@@ -243,9 +243,10 @@ mkdir .fb2mobi
 
 #### coverStamp
 **Назначение:** Позволяет поместить информацию о книге на cover image. Штамп всегда черный с белыми буквами<br>
-**Возможные значения:** None, Top, Bottom<br>
+**Возможные значения:** None, Top, Center, Bottom<br>
 * `None` - cover не будет проштампован.
 * `Top` - штамп займет 1/4 поверхности cover image сверху.
+* `Center` - штамп займет 1/4 поверхности cover image в центре.
 * `Bottom` - штамп займет 1/4 поверхности cover image снизу.
 
 #### coverFont
